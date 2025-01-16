@@ -5,10 +5,10 @@
   "main": "dist/app.js",
   "type": "module",
   "scripts": {
-    "start": "node dist/app.js",
+    "start": "node init && node dist/app.js",
     "watch": "tsc -w",
-    "build": "npx tsc",
-    "dev": "concurrently \"npx tsc -w\"  \"nodemon dist/app.js\""
+    "build": "node init && npx tsc",
+    "dev": "node init && concurrently \"npx tsc -w\"  \"nodemon dist/app.js\""
   },
   "keywords": [],
   "author": "",
@@ -20,7 +20,8 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.9.5"
+    "mongoose": "^8.9.5",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
